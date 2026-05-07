@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Coin Guessing Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background-color: #f4f6f7; }
+        .box-container { display: flex; justify-content: center; gap: 20px; margin-top: 20px; }
+        .box { width: 100px; height: 100px; background-color: #3498db; color: white; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; cursor: pointer; border-radius: 10px; transition: background 0.2s; }
+        .box:hover { background-color: #2980b9; }
+        #message { margin-top: 20px; font-size: 24px; color: #2ecc71; font-weight: bold; height: 30px; }
+        #download-link { display: none; margin-top: 20px; font-size: 20px; }
+        #download-link a { color: #e67e22; font-weight: bold; text-decoration: none; border: 2px solid #e67e22; padding: 10px 20px; border-radius: 5px; display: inline-block; }
+        #download-link a:hover { background-color: #e67e22; color: white; }
+    </style>
+</head>
+<body>
+
+    <h1>Find the 5 Coins!</h1>
+    <p>Click on a box to find where the 5 coins are hidden.</p>
+
+    <div class="box-container">
+        <div class="box" onclick="checkBox(0)">?</div>
+        <div class="box" onclick="checkBox(1)">?</div>
+        <div class="box" onclick="checkBox(2)">?</div>
+    </div>
+
+    <div id="message"></div>
+    
+    <div id="download-link">
+        <a href="app.apk" download>📥 Download Game APK</a>
+    </div>
+
+    <script>
+        let winningBox = Math.floor(Math.random() * 3);
+        let canPlay = true;
+
+        function checkBox(selectedIndex) {
+            if (!canPlay) return; 
+            canPlay = false; 
+
+            let messageDiv = document.getElementById("message");
+            let linkDiv = document.getElementById("download-link");
+            let boxes = document.querySelectorAll(".box");
+
+            if (selectedIndex === winningBox) {
+                messageDiv.innerText = "You got 5 coin";
+                boxes[selectedIndex].innerText = "5";
+                boxes[selectedIndex].style.backgroundColor = "#2ecc71";
+                linkDiv.style.display = "block"; 
+
+                setTimeout(() => {
+                    location.reload();
+                }, 5000);
+            } else {
+                messageDiv.innerText = "0 coin!";
+                boxes[selectedIndex].innerText = "0";
+                boxes[selectedIndex].style.backgroundColor = "#e74c3c";
+
+                setTimeout(() => {
+                    location.reload();
+                }, 1500);
+            }
+        }
+    </script>
+
+</body>
+</html>
